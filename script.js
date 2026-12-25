@@ -712,42 +712,54 @@ const projectsData = [
 ];
 
 // ===== ABOUT HERO PROJECT SHOWCASE =====
+const heroCoverSlide = {
+  image: 'assets/about/small-2026-cover.webp',
+  name: 'Cover of Small, issue 70, 2026'
+};
+const heroSlides = [heroCoverSlide, ...projectsData];
 let heroProjectIndex = 0;
 let heroProjectTimer = null;
 
+function heroSlideTitle(slide) {
+  if (slide === heroCoverSlide) return localizedText('about.smallCover', slide.name);
+  return localizedField('projects', slide.id, 'name', slide.name);
+}
+
 function refreshHeroProjectShowcase() {
   const visual = document.querySelector('.about-hero-visual');
-  if (!visual || !projectsData.length) return;
+  if (!visual) return;
 
-  const project = projectsData[heroProjectIndex];
-  const title = localizedField('projects', project.id, 'name', project.name);
-  const description = localizedField('projects', project.id, 'description', project.description);
+  const slide = heroSlides[heroProjectIndex];
+  const isCover = slide === heroCoverSlide;
+  const title = heroSlideTitle(slide);
   const image = visual.querySelector('.hero-project-image');
-  const titleElement = visual.querySelector('.hero-project-title');
-  const descriptionElement = visual.querySelector('.hero-project-description');
+  const caption = visual.querySelector('figcaption');
 
-  if (image) {
-    image.src = project.image;
-    image.alt = title;
+  visual.classList.toggle('is-cover-slide', isCover);
+  image.src = slide.image;
+  image.alt = title;
+  caption.hidden = isCover;
+  if (!isCover) {
+    caption.querySelector('.hero-project-title').textContent = title;
+    caption.querySelector('.hero-project-description').textContent =
+      localizedField('projects', slide.id, 'description', slide.description);
   }
-  if (titleElement) titleElement.textContent = title;
-  if (descriptionElement) descriptionElement.textContent = description;
 
   const isRussian = window.IOCD_I18N?.language === 'ru';
   const previousButton = visual.querySelector('.hero-project-prev');
   const nextButton = visual.querySelector('.hero-project-next');
   const controls = visual.querySelector('.hero-project-controls');
-  if (previousButton) previousButton.setAttribute('aria-label', isRussian ? 'Предыдущий проект' : 'Previous project');
-  if (nextButton) nextButton.setAttribute('aria-label', isRussian ? 'Следующий проект' : 'Next project');
-  if (controls) controls.setAttribute('aria-label', isRussian ? 'Управление слайд-шоу проектов' : 'Project slideshow controls');
+  const dots = visual.querySelector('.hero-project-dots');
+  if (previousButton) previousButton.setAttribute('aria-label', isRussian ? 'Предыдущий слайд' : 'Previous slide');
+  if (nextButton) nextButton.setAttribute('aria-label', isRussian ? 'Следующий слайд' : 'Next slide');
+  if (controls) controls.setAttribute('aria-label', isRussian ? 'Управление слайд-шоу' : 'Slideshow controls');
+  if (dots) dots.setAttribute('aria-label', isRussian ? 'Выбрать слайд' : 'Choose a slide');
 
   visual.querySelectorAll('.hero-project-dot').forEach((dot, index) => {
-    const dotProject = projectsData[index];
-    const dotTitle = localizedField('projects', dotProject.id, 'name', dotProject.name);
     const isActive = index === heroProjectIndex;
     dot.classList.toggle('active', isActive);
     dot.setAttribute('aria-pressed', String(isActive));
-    dot.setAttribute('aria-label', `${isRussian ? 'Показать проект' : 'Show project'}: ${dotTitle}`);
+    dot.setAttribute('aria-label', `${isRussian ? 'Показать слайд' : 'Show slide'}: ${heroSlideTitle(heroSlides[index])}`);
   });
 
   visual.classList.remove('is-project-changing');
@@ -757,7 +769,7 @@ function refreshHeroProjectShowcase() {
 }
 
 function showHeroProject(index) {
-  heroProjectIndex = (index + projectsData.length) % projectsData.length;
+  heroProjectIndex = (index + heroSlides.length) % heroSlides.length;
   refreshHeroProjectShowcase();
 }
 
@@ -782,7 +794,7 @@ function initializeHeroProjectShowcase() {
   let touchStartY = null;
 
   visual.dataset.slideshowReady = 'true';
-  dots.innerHTML = projectsData.map((project, index) => (
+  dots.innerHTML = heroSlides.map((_, index) => (
     `<button class="hero-project-dot" type="button" data-project-index="${index}" aria-pressed="false"></button>`
   )).join('');
 

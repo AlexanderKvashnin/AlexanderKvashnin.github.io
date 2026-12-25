@@ -25,6 +25,7 @@
     'about.ai': 'Искусственный интеллект',
     'about.projectLabel': 'Направление исследований',
     'about.projectLink': 'Подробнее о проекте',
+    'about.smallCover': 'Обложка журнала Small, выпуск 70 за 2026 год',
     'about.approachLabel': 'Наш подход',
     'about.approachText': 'От моделей атомного масштаба до функциональных материалов.',
     'about.whatWeDo': 'Чем мы занимаемся',
