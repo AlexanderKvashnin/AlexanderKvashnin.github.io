@@ -2710,8 +2710,12 @@ textarea:focus-visible,
 }
 
 .about-hero-visual.is-cover-slide img {
-    padding-top: 3.75rem;
-    object-fit: contain;
+    object-position: center 12%;
+}
+
+.about-hero-visual.is-cover-slide .hero-project-controls {
+    right: auto;
+    left: 1rem;
 }
 
 .about-hero-visual figcaption {
