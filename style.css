@@ -690,6 +690,10 @@ body {
     object-fit: cover;
 }
 
+.video-thumbnail-placeholder {
+    background: radial-gradient(ellipse at 68% 24%, #567b9b, #24364b 72%);
+}
+
 .video-play-button {
     position: absolute;
     top: 50%;
@@ -2710,12 +2714,21 @@ textarea:focus-visible,
 }
 
 .about-hero-visual.is-cover-slide img {
-    object-position: center 12%;
+    inset: 0.625rem auto auto 50%;
+    width: auto;
+    max-width: 100%;
+    height: calc(100% - 4rem);
+    min-height: 0;
+    object-fit: contain;
+    translate: -50% 0;
+    filter: drop-shadow(0 5px 12px rgba(15, 23, 42, 0.23));
 }
 
 .about-hero-visual.is-cover-slide .hero-project-controls {
-    right: auto;
-    left: 1rem;
+    top: auto;
+    right: 50%;
+    bottom: 0.5rem;
+    translate: 50% 0;
 }
 
 .about-hero-visual figcaption {

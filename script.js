@@ -241,6 +241,13 @@ function initializeReviews() {
 // ===== VIDEO DATA =====
 const videoData = [
     {
+        title: "Science on a New Scale: Infrastructure for Greater Opportunities",
+        url: "https://roscongress.ru/sessions/kmu-2026-delovaya-programma-nauka-v-novom-masshtabe-infrastruktura-bolshikh-vozmozhnostey/translation/#",
+        description: "Plenary session of the 6th Congress of Young Scientists, featuring Alexander Kvashnin.",
+        date: "December 3, 2026",
+        source: "Roscongress"
+    },
+    {
         title: "Structure Determines Properties",
         preview: "assets/videos/structure_and_properties.webp",
         url: "https://vk.ru/wall-220903431_5154",
@@ -2228,12 +2235,17 @@ function initializeVideos() {
     const videoGrid = document.querySelector(".video-grid");
     if (!videoGrid) return;
 
-    videoGrid.innerHTML = videoData.map((video, index) => `
-        <div class="video-item">
+    videoGrid.innerHTML = videoData.map((video, index) => {
+        const title = localizedField('videos', index, 'title', video.title);
+        const thumbnail = video.preview
+            ? `<img src="${video.preview}" alt="" class="video-thumbnail" loading="lazy" decoding="async">`
+            : '<span class="video-thumbnail video-thumbnail-placeholder" aria-hidden="true"></span>';
+
+        return `<div class="video-item">
             <div class="video-preview">
-                <a href="${video.url}" target="_blank" class="video-link">
-                    <img src="${video.preview}" alt="${localizedField('videos', index, 'title', video.title)}" class="video-thumbnail" loading="lazy" decoding="async">
-                    <div class="video-play-button">
+                <a href="${video.url}" target="_blank" rel="noopener" class="video-link" aria-label="${title}">
+                    ${thumbnail}
+                    <div class="video-play-button" aria-hidden="true">
                         <svg width="64" height="64" viewBox="0 0 64 64">
                             <circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.7)"/>
                             <polygon points="24,20 24,44 44,32" fill="white"/>
@@ -2243,20 +2255,20 @@ function initializeVideos() {
             </div>
 
             <div class="video-info">
-                <h3>${localizedField('videos', index, 'title', video.title)}</h3>
+                <h3>${title}</h3>
                 <p class="video-description">${localizedField('videos', index, 'description', video.description)}</p>
 
                 <div class="video-meta">
-                    <span class="video-duration">${video.duration}</span>
+                    ${video.duration ? `<span class="video-duration">${video.duration}</span>` : ''}
                     <span class="video-date">${localizedField('videos', index, 'date', video.date)}</span>
                 </div>
 
-                <a href="${video.url}" target="_blank" class="watch-btn">
-                    ${localizedText('dynamic.watch', 'Watch')} (${video.source})
+                <a href="${video.url}" target="_blank" rel="noopener" class="watch-btn">
+                    ${localizedText('dynamic.watch', 'Watch')} (${localizedField('videos', index, 'source', video.source)})
                 </a>
             </div>
-        </div>
-    `).join('');
+        </div>`;
+    }).join('');
 }
 
 // ===== MODAL FUNCTIONS =====
